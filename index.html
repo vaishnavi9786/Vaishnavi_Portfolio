@@ -16,7 +16,10 @@
 
     <nav>
         <div class="logo">Vaishnavi Dhopade</div>
-        <ul>
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#skills">Skills</a></li>
@@ -34,7 +37,7 @@
         </div>
         <div class="hero-content">
             <h1>Hi, I'm <span>Vaishnavi Dhopade</span></h1>
-            <h2>Data Science Student</h2>
+            <h2>Web Developer</h2>
             <p>
                 "A dedicated learner and aspiring developer who loves building creative projects, exploring new technologies, and solving real-world problems through code."
             </p>
@@ -49,9 +52,7 @@
         <h2>About Me</h2>
         <div class="about-card">
             <p>
-                Hi, I'm Vaishnavi Dhopade, a 3rd-year Data Science Engineering student.
-                I am passionate about Artificial Intelligence and Machine Learning and enjoy exploring new technologies. 
-                I love participating in hackathons, where I get the opportunity to learn, innovate, and work on real-world problems.
+               Hello, I'm Vaishnavi Dhopade, a B.Tech Data Science student at Suryodaya College of Engineering and Technology. I am passionate about Artificial Intelligence, Machine Learning, and Web Development. I enjoy building innovative projects, exploring emerging technologies, and participating in hackathons that challenge me to solve real-world problems while continuously improving my technical and teamwork skills.
             </p>
             <p>
                 My goal is to become a skilled AI Engineer and Software Developer, continuously learning new technologies 
@@ -199,8 +200,22 @@
         </div>
     </footer>
 
-    <script src="script.js">
+    <script>
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // This makes sure the mobile menu closes smoothly when clicking any nav link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
     </script>
+    <script src="script.js"></script>
     
 </body>
 </html>
